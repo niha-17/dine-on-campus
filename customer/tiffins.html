@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="tiffins.css">
+    <title>TIFFINS</title>
+    <style>
+        .cart-link i {
+            font-size: 35px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            padding: 0;
+        }
+        nav ul li {
+            margin-right: 20px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: rgb(238, 228, 228);
+        }
+        .notification {
+            display: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            border-radius: 5px;
+        }
+        .food-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .food-box {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="javascript:history.back()" class="back-arrow">
+            <i>&#8592;</i> Back
+        </a>
+        <h1><i>TIFFINS</i></h1>
+        <a href="cart.html" class="cart-link">
+            <i>&#128722;</i>
+        </a>
+        <div class="container header-container">
+            <nav>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="logout.html">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <h3>Select the items you want to order from the below list</h3>
+        <section class="food-container">
+            <div class="food-box" id="item-16">
+                <img src="dosa.jpg" alt="Dosa">
+                <h2>Dosa</h2>
+                <p>ID: 16<br>
+                    <b>PLATE RS 30/-</b></p>
+                <label for="dosa-quantity">Quantity:</label>
+                <select id="dosa-quantity" name="Dosa">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select><br><br>
+                <button style="background-color: rgb(88, 202, 88);" onclick="addToCart(16, 'Dosa', 30)">Add to Cart</button>
+            </div>
+            <div class="food-box" id="item-17">
+                <img src="poori.jpg" alt="Puri">
+                <h2>Puri</h2>
+                <p>ID: 17<br>
+                    <b>PLATE RS 30/-</b></p>
+                <label for="puri-quantity">Quantity:</label>
+                <select id="puri-quantity" name="Puri">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select><br><br>
+                <button style="background-color: rgb(88, 202, 88);" onclick="addToCart(17, 'Puri', 30)">Add to Cart</button>
+            </div>
+            <div class="food-box" id="item-18">
+                <img src="idli.jpg" alt="Idli">
+                <h2>Idli</h2>
+                <p>ID: 18<br>
+                    <b>PLATE RS 30/-</b></p>
+                <label for="idli-quantity">Quantity:</label>
+                <select id="idli-quantity" name="Idli">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select><br><br>
+                <button style="background-color: rgb(88, 202, 88);" onclick="addToCart(18, 'Idli', 30)">Add to Cart</button>
+            </div>
+            <div class="food-box" id="item-19">
+                <img src="roti.jpg" alt="Roti">
+                <h2>Roti</h2>
+                <p>ID: 19<br>
+                    <b>PLATE RS 30/-</b></p>
+                <label for="roti-quantity">Quantity:</label>
+                <select id="roti-quantity" name="Roti">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select><br><br>
+                <button style="background-color: rgb(88, 202, 88);" onclick="addToCart(19, 'Roti', 30)">Add to Cart</button>
+            </div>
+            <div class="food-box" id="item-20">
+                <img src="vada.jpg" alt="Vada">
+                <h2>Vada</h2>
+                <p>ID: 20<br>
+                    <b>PLATE RS 30/-</b></p>
+                <label for="vada-quantity">Quantity:</label>
+                <select id="vada-quantity" name="Vada">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select><br><br>
+                <button style="background-color: rgb(88, 202, 88);" onclick="addToCart(20, 'Vada', 30)">Add to Cart</button>
+            </div>
+        </section>
+        <section id="cart-section">
+            <h3>Your Cart</h3>
+            <div id="cart"></div>
+            <button style="background-color: rgb(88, 202, 88);" onclick="submitOrder()">Submit Order</button>
+        </section>
+    </main>
+    <div class="notification" id="notification"></div>
+    <script>
+        function addToCart(itemId, itemName, itemPrice) {
+            const quantity = document.querySelector(`#${itemName.toLowerCase().replace(/\s+/g, '-')}-quantity`).value;
+            if (quantity === "0") {
+                alert("Please select a quantity greater than 0.");
+                return;
+            }
+
+            // Get cart from localStorage or initialize empty array
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Check if item already exists in cart
+            const itemIndex = cart.findIndex(item => item.id === itemId);
+            if (itemIndex === -1) {
+                // Item does not exist, add it to cart
+                cart.push({ id: itemId, name: itemName, price: itemPrice, quantity: parseInt(quantity) });
+            } else {
+                // Item exists, update quantity
+                cart[itemIndex].quantity += parseInt(quantity);
+            }
+
+            // Store updated cart in localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Show notification and update cart display
+            showNotification(`${quantity} ${itemName}(s) added to cart.`);
+            displayCart();
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 2000);
+        }
+
+        function displayCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartDiv = document.getElementById('cart');
+            cartDiv.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartDiv.innerHTML = '<p>Your cart is empty.</p>';
+                return;
+            }
+
+            cart.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <p>ID: ${item.id}<br>${item.name} - ${item.quantity} x Rs ${item.price} = Rs ${item.quantity * item.price}</p>
+                    <button onclick="removeFromCart(${item.id})">Remove</button>
+                `;
+                cartDiv.appendChild(itemDiv);
+            });
+
+            const total = cart.reduce((acc, item) => acc + item.quantity * item.price, 0);
+            const totalDiv = document.createElement('div');
+            totalDiv.className = 'cart-total';
+            totalDiv.innerHTML = `<p>Total: Rs ${total}</p>`;
+            cartDiv.appendChild(totalDiv);
+        }
+
+        function removeFromCart(itemId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== itemId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+        }
+
+        function submitOrder() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) {
+                alert("Your cart is empty. Please add items to your cart before submitting your order.");
+                return;
+            }
+
+            // Prepare form data to submit
+            const formData = new FormData();
+            formData.append('cartData', JSON.stringify(cart));
+
+            // Send cart data to tiffins.php via POST method
+            fetch('tiffins.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message); // Display success message from PHP script
+                localStorage.removeItem('cart'); // Clear cart from localStorage
+                displayCart(); // Update cart display
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error submitting order. Please try again.');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            displayCart();
+        });
+    </script>
+</body>
+</html>
